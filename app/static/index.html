@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tuvo | Second Voice</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <a class="brand" href="/" aria-label="Tuvo home">
+          <span class="brand-mark">2Vo</span>
+          <span>Tuvo</span>
+        </a>
+        <div class="nav-links">
+          <a href="#onboarding">Onboarding</a>
+          <a href="#daily">Daily use</a>
+          <a href="#history">Model states</a>
+        </div>
+      </nav>
+
+      <section class="hero-grid">
+        <div>
+          <p class="eyebrow">Second Voice for speech clarity</p>
+          <h1>P2P translation for accents, impediments, and the people listening.</h1>
+          <p class="hero-copy">
+            Tuvo records speech from a wearable, scores clarity, applies a personalized
+            Gemma-style correction loop, and gives the speaker corrected text or playback
+            in near real time.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#daily">Try live translation</a>
+            <a class="button secondary" href="#onboarding">Calibrate speaker</a>
+          </div>
+        </div>
+        <aside class="device-card" aria-label="Tuvo device status">
+          <div class="device-shell">
+            <div class="pin"></div>
+            <div class="led"></div>
+            <strong>Tuvo Wearable</strong>
+            <span id="device-connection">Pairing...</span>
+            <div class="device-buttons">
+              <button type="button" id="record-shortcut">Record</button>
+              <button type="button" id="play-shortcut">Play</button>
+            </div>
+          </div>
+          <dl class="device-stats">
+            <div>
+              <dt>Battery</dt>
+              <dd id="device-battery">--%</dd>
+            </div>
+            <div>
+              <dt>Model</dt>
+              <dd id="active-model">Loading</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="section problem">
+        <p class="eyebrow">The pain point</p>
+        <h2>Conversations break when intent is clear but speech is misunderstood.</h2>
+        <div class="cards three">
+          <article>
+            <h3>Predictable patterns</h3>
+            <p>Many impediments and accents repeat in stable ways, but listeners still resolve them inconsistently.</p>
+          </article>
+          <article>
+            <h3>High-latency workarounds</h3>
+            <p>Typing, disengaging, or simplifying the message loses stream-of-consciousness information encoded in speech.</p>
+          </article>
+          <article>
+            <h3>Closed-loop learning</h3>
+            <p>Tuvo captures corrections after each inference and turns them into daily personalized model states.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="onboarding">
+        <div class="section-heading">
+          <p class="eyebrow">Onboarding</p>
+          <h2>Three targeted sentences create the first personalized Gemma state.</h2>
+          <p>Type what the wearable heard, then provide the intended correction. In production this maps to audio chunks and async fine-tuning.</p>
+        </div>
+        <form id="onboarding-form" class="panel stack"></form>
+      </section>
+
+      <section class="section daily" id="daily">
+        <div class="section-heading">
+          <p class="eyebrow">Daily usage</p>
+          <h2>Simulate a real-time Tuvo correction.</h2>
+          <p>Enter a phrase with an accent or articulation pattern. Tuvo scores speaker health, applies the active model state, and records feedback.</p>
+        </div>
+        <div class="daily-grid">
+          <form id="translate-form" class="panel stack">
+            <label for="spoken-text">Wearable audio transcript</label>
+            <textarea id="spoken-text" rows="5">Please bwing tree fwesh spwing rolls to the twain station.</textarea>
+            <div class="form-actions">
+              <button class="button primary" type="submit">Record and translate</button>
+              <button class="button secondary" type="button" id="sample-clear">Use clear sample</button>
+            </div>
+          </form>
+
+          <article class="panel result-panel" aria-live="polite">
+            <div class="score-ring" id="score-ring">--</div>
+            <p class="eyebrow">Corrected output</p>
+            <h3 id="corrected-text">No translation yet</h3>
+            <p id="translation-explanation">Run a translation to see the closed-loop correction path.</p>
+            <div id="applied-rules" class="chips"></div>
+            <div class="form-actions">
+              <button class="button primary" type="button" id="play-result">Play corrected voice</button>
+            </div>
+          </article>
+        </div>
+
+        <form id="feedback-form" class="panel stack hidden">
+          <div class="section-heading compact">
+            <p class="eyebrow">Feedback loop</p>
+            <h2>Was the correction right?</h2>
+          </div>
+          <label for="feedback-correction">Corrected text to preserve</label>
+          <textarea id="feedback-correction" rows="3"></textarea>
+          <label for="feedback-note">Optional note</label>
+          <input id="feedback-note" placeholder="e.g. speaker says r as w when tired" />
+          <div class="form-actions">
+            <button class="button primary" type="submit" data-accepted="true">Accept correction</button>
+            <button class="button secondary" type="submit" data-accepted="false">Submit better correction</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section" id="history">
+        <div class="section-heading">
+          <p class="eyebrow">State restoration</p>
+          <h2>Default Gemma, seven recent states, and correction history stay available.</h2>
+        </div>
+        <div class="history-grid">
+          <article class="panel">
+            <h3>Model states</h3>
+            <div id="model-states" class="timeline"></div>
+          </article>
+          <article class="panel">
+            <h3>Recent translations</h3>
+            <div id="recent-translations" class="timeline"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>Tuvo prototype</strong>
+      <span>Ethical speech assistance: speaker-controlled, feedback-driven, and transparent about corrections.</span>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
